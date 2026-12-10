@@ -135,7 +135,7 @@ button:focus-visible,input:focus-visible,.opt:has(input:focus-visible){outline:3
       <legend>管理表への毎月の入力</legend>
       <div class="opts">
         <label class="opt"><input type="radio" name="in" value="no" id="in-no" checked><div><b>見積書・請求書だけでよい</b></div></label>
-        <label class="opt"><input type="radio" name="in" value="yes" id="in-yes"><div><b>管理表への入力も依頼したい</b><span>月額に 5,000円〜 を加えて、量に合わせてご相談します</span></div></label>
+        <label class="opt"><input type="radio" name="in" value="yes" id="in-yes"><div><b>管理表への入力も依頼したい</b><span>月額に 3,000円〜 を加えます（量に合わせてご相談）</span></div></label>
       </div>
     </fieldset>
   </form>
@@ -154,7 +154,7 @@ button:focus-visible,input:focus-visible,.opt:has(input:focus-visible){outline:3
 
 <div class="note" id="note" hidden>
   <p>表示は目安です。資料を拝見したうえで、正式にお見積りします。</p>
-  <p>単価：請求書 1件 1,500円〜、見積書 1件 2,000円〜（戸建規模）。月額 15,000円〜。管理表の新規作成 1種類 5,000円〜（初回のみ）。</p>
+  <p>単価：請求書 1件 1,500円〜、見積書 1件 2,000円〜（戸建規模）。月額 15,000円（見積書・請求書 合計10件まで、11件目から1件1,000円）。見積書は、数量・単価をいただいて作成・清書するものです（拾い出し・積算は対象外）。管理表の新規作成 1種類 5,000円〜（初回のみ）。</p>
   <p>Plusup Works　ご相談・お問い合わせ：LINE（<a href="https://lin.ee/7nJfpK9">友だち追加はこちら</a>）・メール（<a href="mailto:plusupworks@gmail.com">plusupworks@gmail.com</a>）</p>
 </div>
 
@@ -162,7 +162,7 @@ button:focus-visible,input:focus-visible,.opt:has(input:focus-visible){outline:3
 
 <script>
 {
-const P={q:2000,b:1500,mon:15000,tb:5000,rate:0.8,inp:5000};
+const P={q:2000,b:1500,mon:15000,incl:10,over:1000,tb:5000,inp:3000};
 const T={
   ashiba:{n:'足場',s1:'戸建が中心',s2:'アパート・マンション・大きな現場もある',tb:'請求・入金、支出（リース代・運搬費）、人工など'},
   naisou:{n:'内装',s1:'戸建・小規模な改修が中心',s2:'店舗・オフィス・大きな現場もある',tb:'請求・入金、出来高、追加・変更工事の記録など'},
@@ -180,17 +180,17 @@ const calc=()=>{
   $('tbn').hidden=tb!=='none';
   const k=tb==='none'?num('k',1,10):0;
   const single=q*P.q+b*P.b, make=k*P.tb, big=sc==='l';
-  const base=Math.max(P.mon,Math.ceil(single*P.rate/1000)*1000), monthly=base+(inp==='yes'?P.inp:0), save=single-monthly;
+  const n=q+b, extra=Math.max(0,n-P.incl), base=P.mon+extra*P.over, monthly=base+(inp==='yes'?P.inp:0), save=single-base;
   const rows=[];
   rows.push({k:'単発でご依頼の場合',d:`見積書 ${q}件 × 2,000円 ＋ 請求書 ${b}件 × 1,500円`+(big?'（戸建規模で計算）':''),v:big?`<b>${yen(single)}</b>円〜`:`<b>${yen(single)}</b>円`});
-  rows.push({k:'月額でご依頼の場合',d:(single*P.rate>P.mon?'単発の合計の約8割':'最低料金')+(inp==='yes'?'＋管理表への毎月の入力 5,000円〜':''),v:`月<b>${yen(monthly)}</b>円〜`});
+  rows.push({k:'月額でご依頼の場合',d:`合計${P.incl}件まで 15,000円`+(extra?` ＋ ${extra}件 × 1,000円`:'')+(inp==='yes'?'＋管理表への毎月の入力 3,000円〜':''),v:`月<b>${yen(monthly)}</b>円〜`});
   rows.push({k:'管理表の作成（初回のみ）',d:k?`${k}種類 × 5,000円〜`:'今の管理表をそのまま使います',v:k?`<b>${yen(make)}</b>円〜`:'<span class="v txt">0円</span>'});
   $('rows').innerHTML=rows.map(r=>`<div class="row"><div class="k">${r.k}</div><div class="v${r.v.startsWith('<span')?' txt':''}">${r.v.replace(/^<span class="v txt">|<\/span>$/g,'')}</div><div class="d">${r.d}</div></div>`).join('');
   let tip='';
   if(big) tip='大きな現場がある場合は、資料を拝見してから個別にお見積りします。上の金額は戸建規模での下限の目安です。';
   else if(q+b===0) tip='見積書・請求書の件数を入れてください。';
-  else if(inp==='no'&&save>0) tip=`月額でご依頼いただくと、単発より月${yen(save)}円ほどお得になる見込みです。`;
-  else if(inp==='no') tip='この件数なら、単発でのご依頼のほうがお得です。';
+  else if(save>0) tip=`月額でご依頼いただくと、単発より月${yen(save)}円ほどお得になる見込みです。`;
+  else tip='この件数なら、単発でのご依頼のほうがお得です。';
   $('tip').textContent=tip;
   $('bl').textContent=big?'単発の場合（下限）':'単発の場合';
   $('bv').textContent=`${yen(single)}円${big?'〜':''}`;
