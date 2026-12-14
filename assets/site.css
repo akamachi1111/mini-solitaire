@@ -186,7 +186,7 @@ footer nav a { color: var(--sub); text-decoration: none; margin: 0 8px; white-sp
 .camp p { margin: 0; }
 .camp-k { font-size: 12px; font-weight: 800; letter-spacing: .2em; color: var(--gold); }
 .camp-t { font-size: 15px; font-weight: 700; margin-top: 4px !important; opacity: .9; }
-.camp-m { font-size: 18px; font-weight: 700; line-height: 1.5; margin-top: 10px !important; }
+.camp-m { font-size: 20px; font-weight: 700; line-height: 1.4; margin-top: 10px !important; }
 .camp-m b { font-size: 30px; color: var(--gold); letter-spacing: .04em; }
 .camp-p { margin-top: 10px !important; display: flex; justify-content: center; align-items: baseline; gap: 14px; flex-wrap: wrap; }
 .camp-p s { opacity: .65; font-size: 15px; }
