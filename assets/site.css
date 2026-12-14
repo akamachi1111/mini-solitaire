@@ -169,7 +169,8 @@ footer nav a { color: var(--sub); text-decoration: none; margin: 0 8px; white-sp
 }
 .hero .area { margin-top: 10px; display: inline-block; font-size: 13.5px; color: #fff; background: rgba(230,193,90,.18);
               border: 1px solid rgba(230,193,90,.45); border-radius: 999px; padding: 3px 12px; }
-.samples { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.samples { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+@media (min-width: 860px) { .samples { grid-template-columns: 1fr 1fr 1fr; } }
 .samples a { display: block; background: var(--card); border-radius: 14px; padding: 10px 10px 8px; box-shadow: var(--shadow);
              text-decoration: none; color: var(--text); }
 .samples img { width: 100%; height: auto; display: block; border-radius: 6px; border: 1px solid var(--line); }
