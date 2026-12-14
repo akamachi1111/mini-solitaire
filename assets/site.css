@@ -195,3 +195,4 @@ footer nav a { color: var(--sub); text-decoration: none; margin: 0 8px; white-sp
 .camp .btn { margin-top: 16px; }
 .camp-badge { align-self: flex-start; font-size: 12px; font-weight: 700; color: var(--green-1); background: var(--gold); border-radius: 999px; padding: 3px 10px; }
 .price .foot .terms { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.hero p.hub-lead { font-size: 20px; font-weight: 700; margin-top: 28px; line-height: 1.6; }
