@@ -1,6 +1,25 @@
 {
   "redirects": [
-    { "source": "/play", "destination": "https://apps.apple.com/jp/app/id6760923991", "permanent": true },
-    { "source": "/play/:path*", "destination": "https://apps.apple.com/jp/app/id6760923991", "permanent": true }
+    {
+      "source": "/play",
+      "destination": "https://apps.apple.com/jp/app/id6760923991",
+      "permanent": true
+    },
+    {
+      "source": "/play/:path*",
+      "destination": "https://apps.apple.com/jp/app/id6760923991",
+      "permanent": true
+    },
+    {
+      "source": "/:path((?!app-ads\\.txt$).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?kamachi-apps\\.com"
+        }
+      ],
+      "destination": "https://plusupworks.com/:path",
+      "permanent": false
+    }
   ]
 }
