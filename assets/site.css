@@ -211,3 +211,11 @@ body.jp p, body.jp li, body.jp small { text-wrap: pretty; }
 .price .foot .terms { flex-basis: 100%; order: 2; }
 .price .foot > p:first-child { flex-basis: 100%; }
 .box .note { margin: 10px 0 0; font-size: 13.5px; color: var(--sub); line-height: 1.7; }
+.others { margin-top: 22px; }
+.others h3 { font-size: 17px; margin: 0 0 10px; }
+.og { display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 860px) { .og { grid-template-columns: 1fr 1fr 1fr; } }
+.ogc { background: var(--card); border-radius: 16px; padding: 16px 18px; box-shadow: var(--shadow); }
+.ogc b { display: block; font-size: 15px; color: var(--accent); margin-bottom: 4px; }
+.ogc ul { margin: 0; padding-left: 1.1em; }
+.ogc li { font-size: 14px; line-height: 1.7; }
