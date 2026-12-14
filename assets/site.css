@@ -196,3 +196,17 @@ footer nav a { color: var(--sub); text-decoration: none; margin: 0 8px; white-sp
 .camp-badge { align-self: flex-start; font-size: 12px; font-weight: 700; color: var(--green-1); background: var(--gold); border-radius: 999px; padding: 3px 10px; }
 .price .foot .terms { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
 .hero p.hub-lead { font-size: 20px; font-weight: 700; margin-top: 28px; line-height: 1.6; }
+/* ── 見栄えの調整（文節で改行・並び） ── */
+body.jp { word-break: keep-all; overflow-wrap: anywhere; line-break: strict; }
+body.jp h1, body.jp h2 { text-wrap: balance; }
+body.jp p, body.jp li, body.jp small { text-wrap: pretty; }
+@media (min-width: 860px) { .docs.three { grid-template-columns: 1fr 1fr 1fr; } }
+.samples { grid-template-columns: 1fr 1fr 1fr; gap: 10px; align-items: stretch; }
+.samples a { display: flex; flex-direction: column; }
+.samples img { aspect-ratio: 210 / 297; object-fit: contain; object-position: top; background: #fff; }
+.samples span { margin-top: auto; padding-top: 6px; }
+@media (max-width: 640px) { .samples a { padding: 6px 6px 6px; border-radius: 10px; } .samples span { font-size: 11.5px; } }
+.hero p.area { border-radius: 14px; line-height: 1.6; }
+.price .foot .btn { order: 3; }
+.price .foot .terms { flex-basis: 100%; order: 2; }
+.price .foot > p:first-child { flex-basis: 100%; }
