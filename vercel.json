@@ -11,7 +11,29 @@
       "permanent": true
     },
     {
-      "source": "/:path((?!app-ads\\.txt$).*)",
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?kamachi-apps\\.com"
+        }
+      ],
+      "destination": "/apps/",
+      "permanent": false
+    },
+    {
+      "source": "/contact",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?kamachi-apps\\.com"
+        }
+      ],
+      "destination": "/support",
+      "permanent": false
+    },
+    {
+      "source": "/:path((?:jimu|kouritsu|policy)(?:/.*)?)",
       "has": [
         {
           "type": "host",
@@ -19,6 +41,17 @@
         }
       ],
       "destination": "https://plusupworks.com/:path",
+      "permanent": false
+    },
+    {
+      "source": "/:path((?:apps|support|privacy)(?:/.*)?)",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?plusupworks\\.com"
+        }
+      ],
+      "destination": "https://kamachi-apps.com/:path",
       "permanent": false
     }
   ]
