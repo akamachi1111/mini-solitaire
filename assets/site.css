@@ -224,7 +224,15 @@ body.jp p, body.jp li, body.jp small { text-wrap: pretty; }
 @media (max-width: 640px) {
   body.jp { word-break: normal; }
   body.jp h1, body.jp h2, body.jp h3, body.jp b, body.jp .btn { word-break: keep-all; }
-  body.jp span, body.jp p, body.jp li, body.jp small, body.jp td { text-wrap: pretty; }
+  body.jp span, body.jp p, body.jp li, body.jp small, body.jp td { text-wrap: wrap; }
+  /* ボタンは横幅いっぱい・中央に。ヒーローの2つは並べば半分ずつ、折り返せば1つずつ全幅 */
+  .btns .btn { flex: 1 1 auto; }
+  .price .foot .btn, .contact .btn, .doc p > .btn { display: flex; width: 100%; }
+  .contact .mail { display: block; text-align: center; margin-top: 14px; }
+  .contact .qr { display: none; }
+  .contact br { display: none; }
+  body.jp .samples span { word-break: keep-all; }
+  .camp-badge span { white-space: nowrap; }
   body.jp .hub-lead, body.jp .area, body.jp .camp-rib, body.jp .camp-badge { word-break: keep-all; }
   .camp-rib b { white-space: nowrap; }
 }
