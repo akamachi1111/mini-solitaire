@@ -256,3 +256,5 @@ body.jp p, body.jp li, body.jp small { text-wrap: pretty; }
 .hero.home h1 { font-size: clamp(28px, 7.4vw, 52px); }
 @media (min-width: 720px) { .hero.home h1 br { display: inline; } }
 @media (max-width: 640px) { .workband .icons { gap: 5px; } .workband .icons img { width: 40px; height: 40px; } }
+.path .prices { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 2px 0 12px; font-size: 14px; font-weight: 700; color: var(--ink, #222); }
+.path .prices span { white-space: nowrap; }
