@@ -237,3 +237,5 @@ body.jp p, body.jp li, body.jp small { text-wrap: pretty; }
   .camp-rib b { white-space: nowrap; }
 }
 .nobr { white-space: nowrap; }
+/* PCではキャッチコピーを1行に（スマホは改行したまま） */
+@media (min-width: 720px) { .hero h1 br { display: none; } }
