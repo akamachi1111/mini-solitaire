@@ -219,3 +219,11 @@ body.jp p, body.jp li, body.jp small { text-wrap: pretty; }
 .ogc b { display: block; font-size: 15px; color: var(--accent); margin-bottom: 4px; }
 .ogc ul { margin: 0; padding-left: 1.1em; }
 .ogc li { font-size: 14px; line-height: 1.7; }
+/* スマホ：本文は文字単位で折り返して右端まで埋める（文節折り返しで右が空くのを防ぐ）。見出し・太字・ボタンは文節のまま */
+@media (max-width: 640px) {
+  body.jp { word-break: normal; }
+  body.jp h1, body.jp h2, body.jp h3, body.jp b, body.jp .btn { word-break: keep-all; }
+  body.jp span, body.jp p, body.jp li, body.jp small, body.jp td { text-wrap: pretty; }
+  body.jp .hub-lead, body.jp .area, body.jp .camp-rib, body.jp .camp-badge { word-break: keep-all; }
+  .camp-rib b { white-space: nowrap; }
+}
