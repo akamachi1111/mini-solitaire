@@ -2,14 +2,22 @@
 (function () {
   var N = 5;
   var SEL = 'p, li, small, td, h2, h3, .doci span, .app .desc, .path p, .camp-n';
+  function len(n) { return n.nodeValue.replace(/\s+$/, '').length; }
   function glue(nodes) {
-    var need = N, i = nodes.length - 1, node = null, off = 0;
-    for (; i >= 0; i--) {
-      var t = nodes[i].nodeValue.replace(/\s+$/, '');
-      if (t.length >= need) { node = nodes[i]; off = t.length - need; break; }
-      need -= t.length;
+    // まず最後の文節（<wbr> で区切られた最後のかたまり）をまとめる。短ければ1つ前の文節も足す
+    var k = nodes.length - 1, total = len(nodes[k]);
+    while (total < 4 && k > 0) { k--; total += len(nodes[k]); }
+    var node = nodes[k], off = 0;
+    if (total > 10 || total < 2) {
+      // 文節の区切りがない文は、最後の N 文字をまとめる
+      var need = N, i = nodes.length - 1; node = null;
+      for (; i >= 0; i--) {
+        var t = len(nodes[i]);
+        if (t >= need) { node = nodes[i]; off = t - need; break; }
+        need -= t;
+      }
+      if (!node) return;
     }
-    if (!node) return;
     var last = nodes[nodes.length - 1];
     var r = document.createRange();
     r.setStart(node, off);
@@ -17,6 +25,7 @@
     var span = document.createElement('span');
     span.className = 'nobr';
     span.style.whiteSpace = 'nowrap';
+    span.style.display = 'inline-block';
     span.appendChild(r.extractContents());
     span.querySelectorAll('wbr').forEach(function (x) { x.remove(); }); // <wbr> は nowrap の中でも改行してしまうので外す
     r.insertNode(span);
@@ -25,6 +34,7 @@
     document.querySelectorAll(SEL).forEach(function (el) {
       if (el.querySelector(SEL) || el.closest('.nobr')) return;
       if (el.textContent.trim().length < N * 3) return; // 短い文はそのまま
+      if (getComputedStyle(el).wordBreak === 'keep-all') return; // 文節で折り返す所（見出しなど）はそのまま
       var segs = [[]];
       var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
       var n;
