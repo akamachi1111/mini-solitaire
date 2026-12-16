@@ -63,7 +63,8 @@ h2 { font-size: 22px; line-height: 1.4; margin: 0 0 18px; }
 .cta { margin-left: auto; font-size: 12.5px; font-weight: 700; color: #fff; background: var(--accent);
        border-radius: 999px; padding: 4px 12px; white-space: nowrap; }
 a.cta { text-decoration: none; }
-.ctas { margin-left: auto; display: flex; gap: 6px; }
+.ctas { margin-left: auto; display: flex; flex-wrap: wrap; gap: 6px; }
+.app .body { flex: 1; }
 .ctas .cta { margin-left: 0; }
 @media (prefers-color-scheme: dark) { .cta { color: #0e1210; } }
 
@@ -93,7 +94,7 @@ a.cta { text-decoration: none; }
 
 /* ── フッター */
 footer.wrap { margin-top: 56px; padding: 26px 0 36px; border-top: 1px solid var(--line); color: var(--sub); font-size: 12.5px; text-align: center; }
-footer nav { margin-bottom: 8px; }
+footer nav { margin-bottom: 8px; display: flex; flex-wrap: wrap; justify-content: center; row-gap: 4px; }
 footer nav a { color: var(--sub); text-decoration: none; margin: 0 8px; white-space: nowrap; }
 
 /* ── 入口（トップ）の2つの道 */
@@ -219,3 +220,11 @@ body.jp p, body.jp li, body.jp small { text-wrap: pretty; }
 .ogc b { display: block; font-size: 15px; color: var(--accent); margin-bottom: 4px; }
 .ogc ul { margin: 0; padding-left: 1.1em; }
 .ogc li { font-size: 14px; line-height: 1.7; }
+/* スマホ：本文は文字単位で折り返して右端まで埋める（文節折り返しで右が空くのを防ぐ）。見出し・太字・ボタンは文節のまま */
+@media (max-width: 640px) {
+  body.jp { word-break: normal; }
+  body.jp h1, body.jp h2, body.jp h3, body.jp b, body.jp .btn { word-break: keep-all; }
+  body.jp span, body.jp p, body.jp li, body.jp small, body.jp td { text-wrap: pretty; }
+  body.jp .hub-lead, body.jp .area, body.jp .camp-rib, body.jp .camp-badge { word-break: keep-all; }
+  .camp-rib b { white-space: nowrap; }
+}
