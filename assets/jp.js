@@ -18,6 +18,8 @@
       }
       if (!node) return;
     }
+    // 英語の単語の途中から始めない（単語の頭まで戻す）
+    while (off > 0 && /[A-Za-z0-9]/.test(node.nodeValue[off]) && /[A-Za-z0-9]/.test(node.nodeValue[off - 1])) off--;
     var last = nodes[nodes.length - 1];
     var r = document.createRange();
     r.setStart(node, off);
@@ -35,6 +37,7 @@
       if (el.querySelector(SEL) || el.closest('.nobr')) return;
       if (el.textContent.trim().length < N * 3) return; // 短い文はそのまま
       if (getComputedStyle(el).wordBreak === 'keep-all') return; // 文節で折り返す所（見出しなど）はそのまま
+      if (!/[\u3040-\u30ff\u3400-\u9fff]/.test(el.textContent)) return; // 日本語のない文（英語）はそのまま
       var segs = [[]];
       var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
       var n;
