@@ -61,6 +61,8 @@
     .tools { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
     .tools small { color: var(--sub); }
     .reset { font: inherit; font-size: 13px; font-weight: 700; background: #fff; border: 1.5px solid var(--line); border-radius: 999px; padding: 6px 14px; cursor: pointer; color: var(--sub); }
+    .list { max-height: 440px; overflow-y: auto; }
+    tr.memo td { white-space: normal; color: var(--sub); font-size: 13px; padding-top: 0; }
     .del { font: inherit; font-size: 12px; background: none; border: 0; color: var(--sub); text-decoration: underline; cursor: pointer; padding: 0; }
     .note { font-size: 13px; color: var(--sub); margin: 0 0 12px; }
     .intro p + p { margin-top: 6px; }
@@ -103,7 +105,7 @@
           <select id="job"><option>組み立て</option><option>解体</option><option>盛り<wbr>替え</option><option>点検・<wbr>手直し</option><option>資材の<wbr>運搬</option></select>
           <div class="row2">
             <div><label for="nin">人工</label><select id="nin"><option value="1">1.0</option><option value="0.5">0.5</option><option value="1.5">1.5</option></select></div>
-            <div><label for="mat">材料・経費<wbr>（円）</label><input type="number" id="mat" inputmode="numeric" min="0" max="1000000" step="100" value="8000" required></div>
+            <div><label for="mat">材料・経費<wbr>（円）</label><input type="number" id="mat" inputmode="numeric" min="0" max="1000000" step="1" value="8000" required></div>
           </div>
           <label for="memo">メモ</label><textarea id="memo" placeholder="例：明日は2段目から。資材が少し足りない"></textarea>
           <button class="send" id="send" type="submit">日報を<wbr>送る</button>
@@ -139,8 +141,8 @@
           <table><thead><tr><th>名前</th><th>人工</th><th>入った<wbr>現場</th></tr></thead><tbody id="tw"></tbody></table>
         </div>
         <div class="card">
-          <div class="tools"><h2 style="margin:0">最近の<wbr>日報</h2><button class="reset" id="reset" type="button">最初の<wbr>状態に<wbr>戻す</button></div>
-          <table><thead><tr><th>日付</th><th>名前</th><th>現場</th><th>作業</th><th>人工</th><th>材料・経費</th><th></th></tr></thead><tbody id="tl"></tbody></table>
+          <div class="tools"><h2 style="margin:0">日報の<wbr>一覧<small id="tlc" style="font-size:13px;font-weight:normal;color:var(--sub)"></small></h2><button class="reset" id="reset" type="button">最初の<wbr>状態に<wbr>戻す</button></div>
+          <div class="list"><table><thead><tr><th>日付</th><th>名前</th><th>現場</th><th>作業</th><th>人工</th><th>材料・経費</th><th></th></tr></thead><tbody id="tl"></tbody></table></div>
           <small style="color:var(--sub)">この<wbr>見本では、<wbr>人件費を<wbr>1人工あたり25,000円で<wbr>計算しています。<wbr>実際には、<wbr>お客様の<wbr>計算方<wbr>法に<wbr>合わせます。<wbr>「外注・リース」は、<wbr>見積りの<wbr>時点で<wbr>決まっている<wbr>外注費と<wbr>資材の<wbr>リース代です。<wbr>単価や<wbr>計算の<wbr>仕方は、<wbr>会社ごとに<wbr>決めて<wbr>いただけます。</small>
         </div>
         <div class="cta"><b>自分の<wbr>会社でも、<wbr>こんな<wbr>仕組みを<wbr>使いたい</b><span>今の<wbr>やり方に<wbr>合わせてお作りします。<wbr>見本に<wbr>入力した<wbr>内容を<wbr>送っていただく<wbr>必要は<wbr>ありません。</span><a class="btn-line" href="https://lin.ee/7nJfpK9">LINEで<wbr>相談する</a></div>
@@ -159,9 +161,10 @@
       { id: "C", name: "C現場（北浜の倉庫）", amount: 400000, sub: 150000 }
     ];
     var WORKERS = ["山田（見本）", "佐藤（見本）", "鈴木（見本）", "高橋（見本）"];
+    function ymd(x) { return x.getFullYear() + "-" + ("0" + (x.getMonth() + 1)).slice(-2) + "-" + ("0" + x.getDate()).slice(-2); }
     function seed() {
       var r = [], base = new Date(); base.setDate(1);
-      function d(n) { var x = new Date(base); x.setDate(n); return x.toISOString().slice(0, 10); }
+      function d(n) { var x = new Date(base); x.setDate(n); return ymd(x); }
       var plan = [
         [2,0,"A","組み立て",1,18000],[2,1,"A","組み立て",1,0],[3,0,"A","組み立て",1,6000],[3,1,"A","組み立て",1,0],
         [4,2,"B","組み立て",1,22000],[4,3,"B","組み立て",1,0],[5,2,"B","組み立て",1,0],[5,3,"B","組み立て",1,4000],
@@ -182,7 +185,7 @@
 
     SITES.forEach(function (s) { $("s").insertAdjacentHTML("beforeend", '<option value="' + s.id + '">' + esc(s.name) + "</option>"); });
     WORKERS.forEach(function (w) { $("w").insertAdjacentHTML("beforeend", "<option>" + esc(w) + "</option>"); });
-    $("d").value = new Date().toISOString().slice(0, 10);
+    $("d").value = ymd(new Date());
 
     function render() {
       var tv = 0, tc = 0, tb = "", bars = "", warn = [];
@@ -211,10 +214,13 @@
       });
       $("tw").innerHTML = tw;
       var tl = "";
-      rows.slice().sort(function (a, b) { return a.d < b.d ? 1 : a.d > b.d ? -1 : 0; }).slice(0, 8).forEach(function (r) {
+      rows.map(function (r, i) { return { r: r, i: i }; }).sort(function (a, b) { return a.r.d < b.r.d ? 1 : a.r.d > b.r.d ? -1 : b.i - a.i; }).forEach(function (x) {
+        var r = x.r;
         tl += "<tr><td>" + esc(r.d.slice(5).replace("-", "/")) + "</td><td>" + esc(r.w) + "</td><td>" + esc(r.s) + "</td><td>" + esc(r.job) + "</td><td>" + Number(r.nin).toFixed(1) + "</td><td>" + yen(r.mat) + '</td><td><button class="del" type="button" data-id="' + esc(r.id) + '">消す</button></td></tr>';
+        if (r.memo) tl += '<tr class="memo"><td colspan="7">メモ：' + esc(r.memo) + "</td></tr>";
       });
       $("tl").innerHTML = tl;
+      $("tlc").textContent = "（" + rows.length + "件・新しい順）";
     }
 
     $("f").addEventListener("submit", function (e) {
@@ -234,9 +240,10 @@
     $("tl").addEventListener("click", function (e) {
       var id = e.target.getAttribute && e.target.getAttribute("data-id");
       if (!id) return;
-      rows = rows.filter(function (r) { return r.id !== id; }); save(); render();
+      rows = rows.filter(function (r) { return r.id !== id; }); save(); clearMsg(); render();
     });
-    $("reset").addEventListener("click", function () { $("chg").textContent = ""; rows = seed(); try { localStorage.removeItem(KEY); } catch (e) {} render(); });
+    function clearMsg() { $("chg").textContent = ""; $("msg").textContent = ""; }
+    $("reset").addEventListener("click", function () { clearMsg(); rows = seed(); try { localStorage.removeItem(KEY); } catch (e) {} render(); });
     function tab(on) {
       $("t-in").className = on === "in" ? "on" : ""; $("t-out").className = on === "out" ? "on" : "";
       $("p-in").className = "pane" + (on === "in" ? " on" : ""); $("p-out").className = "pane" + (on === "out" ? " on" : "");
