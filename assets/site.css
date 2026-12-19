@@ -4,7 +4,7 @@
 :root {
   color-scheme: light dark;
   --bg: #f5f4ef; --card: #ffffff; --text: #18201b; --sub: #5f6a63; --line: rgba(20,40,28,.10);
-  --green-1: #0d2a1c; --green-2: #14402b; --gold: #e6c15a; --gold-2: #b98a1f;
+  --green-1: #0d2a1c; --green-2: #14402b; --gold: #e6c15a; --gold-2: #b98a1f; --gold-text: #8a6514;
   --accent: #0b7a46; --link: #0b6bb8; --shadow: 0 1px 2px rgba(16,32,22,.05), 0 8px 24px rgba(16,32,22,.06);
 }
 @media (prefers-color-scheme: dark) {
@@ -107,11 +107,11 @@ footer nav a { color: var(--sub); text-decoration: none; margin: 0 8px; white-sp
 .path:hover { transform: translateY(-2px); }
 .path.biz { border-top-color: var(--gold-2); }
 .path .k { font-size: 12px; font-weight: 700; letter-spacing: .14em; color: var(--accent); }
-.path.biz .k { color: var(--gold-2); }
+.path.biz .k { color: var(--gold-text); }
 .path b { font-size: 22px; line-height: 1.35; }
 .path p { margin: 0; color: var(--sub); font-size: 14.5px; line-height: 1.7; }
 .path .go { margin-top: 10px; font-weight: 700; font-size: 14.5px; color: var(--accent); }
-.path.biz .go { color: var(--gold-2); }
+.path.biz .go { color: var(--gold-text); }
 .path .icons { display: flex; margin: 6px 0 2px; }
 .path .icons img { width: 40px; height: 40px; border-radius: 10px; border: 2px solid var(--card); margin-left: -8px; }
 .path .icons img:first-child { margin-left: 0; }
