@@ -62,18 +62,25 @@
     .tools small { color: var(--sub); }
     .reset { font: inherit; font-size: 13px; font-weight: 700; background: #fff; border: 1.5px solid var(--line); border-radius: 999px; padding: 6px 14px; cursor: pointer; color: var(--sub); }
     .del { font: inherit; font-size: 12px; background: none; border: 0; color: var(--sub); text-decoration: underline; cursor: pointer; padding: 0; }
+    .note { font-size: 13px; color: var(--sub); margin: 0 0 12px; }
+    .intro p + p { margin-top: 6px; }
+    .cta { background: #fff; border: 2px solid var(--orange); border-radius: 14px; padding: 16px; display: grid; gap: 6px; }
+    .cta span { color: var(--sub); font-size: 14px; }
+    .btn-line { display: block; text-align: center; background: #06c755; color: #fff; font-weight: 800; text-decoration: none; border-radius: 10px; padding: 12px; margin-top: 6px; }
+    .send:disabled { opacity: .6; }
     footer { background: var(--navy-2); color: #fff; padding: 24px 0; font-size: 14px; }
     footer a { color: #fff; font-weight: 800; }
   </style>
 </head>
 <body>
-  <div class="notice">これは<wbr>業務効率化の<wbr>見本です。<wbr>会社・現場・人・<wbr>金額は<wbr>すべて<wbr>架空です。<wbr>入力した<wbr>内容は<wbr>この<wbr>端末の<wbr>ブラウザの<wbr>中だけに<wbr>残り、<wbr>外には<wbr>送られません。　<a href="/kouritsu/">業務効率化の<wbr>ページに<wbr>戻る</a></div>
+  <div class="notice">これは<wbr>業務効率化の<wbr>見本です。<wbr>会社・現場・人・<wbr>金額は<wbr>すべて<wbr>架空です。<wbr>入力した<wbr>内容は<wbr>この<wbr>端末の<wbr>ブラウザの<wbr>中だけに<wbr>残り、<wbr>外には<wbr>送られません。<wbr>実際の<wbr>お名前や<wbr>現場の<wbr>情報は<wbr>入力せず、<wbr>架空の<wbr>内容で<wbr>お試しください。　<a href="/kouritsu/">業務効率化の<wbr>ページに<wbr>戻る</a></div>
   <header class="top"><div class="wrap bar"><div class="name">そらみね足場<small>見本・<wbr>架<wbr>空の<wbr>会社</small></div></div></header>
 
   <main class="wrap">
     <div class="intro">
       <h1>現場から<wbr>スマホで<wbr>日報。<br>事務所では、<span style="display:inline-block">現場ごとの<wbr>利益まで</span><span style="display:inline-block">自動で。</span></h1>
-      <p>現場の<wbr>スマホで<wbr>日報を<wbr>送ると、<wbr>事務所の<wbr>集計が<wbr>すぐに<wbr>変わります。<wbr>試しに<wbr>入力してみてください。</p>
+      <p>まずは、<wbr>日報を<wbr>1件送ってみてください。<wbr>現場ごとの<wbr>原価と<wbr>利益が<wbr>どう<wbr>変わるか<wbr>確かめられます<wbr>（入力例を<wbr>選んであるので、<wbr>そのまま<wbr>「日報を<wbr>送る」を<wbr>押すだけでも<wbr>試せます）。</p>
+      <p>この<wbr>見本では、<wbr>現場での<wbr>入力と<wbr>事務所での<wbr>集計を、<wbr>1つの<wbr>画面で<wbr>体験できます。<wbr>実際に<wbr>導入する<wbr>ときは、<wbr>何台もの<wbr>スマホや<wbr>パソコンで<wbr>共有できる<wbr>仕組みに<wbr>する<wbr>ことも<wbr>できます。</p>
     </div>
 
     <div class="tabs" role="tablist">
@@ -96,10 +103,10 @@
           <select id="job"><option>組み立て</option><option>解体</option><option>盛り<wbr>替え</option><option>点検・<wbr>手直し</option><option>資材の<wbr>運搬</option></select>
           <div class="row2">
             <div><label for="nin">人工</label><select id="nin"><option value="1">1.0</option><option value="0.5">0.5</option><option value="1.5">1.5</option></select></div>
-            <div><label for="mat">材料・経費<wbr>（円）</label><input type="number" id="mat" inputmode="numeric" min="0" step="100" value="0"></div>
+            <div><label for="mat">材料・経費<wbr>（円）</label><input type="number" id="mat" inputmode="numeric" min="0" max="1000000" step="100" value="8000" required></div>
           </div>
           <label for="memo">メモ</label><textarea id="memo" placeholder="例：明日は2段目から。資材が少し足りない"></textarea>
-          <button class="send" type="submit">日報を<wbr>送る</button>
+          <button class="send" id="send" type="submit">日報を<wbr>送る</button>
           <p class="msg" id="msg" aria-live="polite"></p>
         </form>
       </section>
@@ -107,6 +114,8 @@
       <section class="pane" id="p-out" aria-label="事務所の集計">
         <p class="k">OFFICE</p>
         <h2>事務所の<wbr>集計<wbr>（自動で<wbr>更新）</h2>
+        <p class="note">粗利は、<wbr>受注金額から、<wbr>入力済みの<wbr>人件費・<wbr>材料費と、<wbr>見積りの<wbr>時点で<wbr>決まっている<wbr>外注・リース代を<wbr>差し引いた<wbr>参考の<wbr>金額です。<wbr>これから<wbr>出る<wbr>費用は<wbr>含みません。<wbr>この<wbr>見本では、<wbr>粗利率15％未満を<wbr>確認が<wbr>必要な<wbr>現場に<wbr>しています。</p>
+        <p class="msg" id="chg" aria-live="polite" style="text-align:left;margin:0 0 10px"></p>
         <div class="warn" id="warn"></div>
         <div class="sum">
           <div><small>受注金額の<wbr>合計</small><b id="sv">-</b></div>
@@ -132,8 +141,9 @@
         <div class="card">
           <div class="tools"><h2 style="margin:0">最近の<wbr>日報</h2><button class="reset" id="reset" type="button">最初の<wbr>状態に<wbr>戻す</button></div>
           <table><thead><tr><th>日付</th><th>名前</th><th>現場</th><th>作業</th><th>人工</th><th>材料・経費</th><th></th></tr></thead><tbody id="tl"></tbody></table>
-          <small style="color:var(--sub)">人件費は、<wbr>見本の<wbr>ため1人工25,000円で<wbr>計算しています。<wbr>「外注・リース」は、<wbr>見積りの<wbr>時点で<wbr>決まっている<wbr>外注費と<wbr>資材の<wbr>リース代です。<wbr>単価や<wbr>計算の<wbr>仕方は、<wbr>会社ごとに<wbr>決めて<wbr>いただけます。</small>
+          <small style="color:var(--sub)">この<wbr>見本では、<wbr>人件費を<wbr>1人工あたり25,000円で<wbr>計算しています。<wbr>実際には、<wbr>お客様の<wbr>計算方<wbr>法に<wbr>合わせます。<wbr>「外注・リース」は、<wbr>見積りの<wbr>時点で<wbr>決まっている<wbr>外注費と<wbr>資材の<wbr>リース代です。<wbr>単価や<wbr>計算の<wbr>仕方は、<wbr>会社ごとに<wbr>決めて<wbr>いただけます。</small>
         </div>
+        <div class="cta"><b>自分の<wbr>会社でも、<wbr>こんな<wbr>仕組みを<wbr>使いたい</b><span>今の<wbr>やり方に<wbr>合わせてお作りします。<wbr>見本に<wbr>入力した<wbr>内容を<wbr>送っていただく<wbr>必要は<wbr>ありません。</span><a class="btn-line" href="https://lin.ee/7nJfpK9">LINEで<wbr>相談する</a></div>
       </section>
     </div>
   </main>
@@ -209,19 +219,24 @@
 
     $("f").addEventListener("submit", function (e) {
       e.preventDefault();
-      var mat = Number($("mat").value || 0);
-      if (!$("d").value || mat < 0 || mat > 1000000) { $("msg").className = "msg err"; $("msg").textContent = "日付と金額（0〜1,000,000円）を確かめてください"; return; }
+      if ($("send").disabled) return;
+      var raw = $("mat").value, mat = Number(raw);
+      if (!$("d").value || raw === "" || !isFinite(mat) || mat < 0 || mat > 1000000) { $("msg").className = "msg err"; $("msg").textContent = "日付と金額（0〜1,000,000円）を確かめてください"; return; }
+      var site = SITES.filter(function (x) { return x.id === $("s").value; })[0], add = Number($("nin").value) * RATE + mat;
+      $("send").disabled = true; setTimeout(function () { $("send").disabled = false; }, 800);
       rows.push({ id: "u" + Date.now(), d: $("d").value, w: $("w").value, s: $("s").value, job: $("job").value, nin: Number($("nin").value), mat: mat, memo: $("memo").value.slice(0, 200) });
       save(); render();
-      $("msg").className = "msg"; $("msg").textContent = "送りました。事務所の集計に反映されました";
+      $("msg").className = "msg"; $("msg").textContent = "日報を追加しました。" + site.name + "の原価が" + yen(add) + "増えました";
+      $("chg").textContent = "直前の日報で、" + site.name + "の原価が" + yen(add) + "増えました。";
       $("mat").value = 0; $("memo").value = "";
+      if (window.matchMedia && !window.matchMedia("(min-width: 900px)").matches) { setTimeout(function () { tab("out"); $("p-out").scrollIntoView({ behavior: "smooth", block: "start" }); }, 700); }
     });
     $("tl").addEventListener("click", function (e) {
       var id = e.target.getAttribute && e.target.getAttribute("data-id");
       if (!id) return;
       rows = rows.filter(function (r) { return r.id !== id; }); save(); render();
     });
-    $("reset").addEventListener("click", function () { rows = seed(); try { localStorage.removeItem(KEY); } catch (e) {} render(); });
+    $("reset").addEventListener("click", function () { $("chg").textContent = ""; rows = seed(); try { localStorage.removeItem(KEY); } catch (e) {} render(); });
     function tab(on) {
       $("t-in").className = on === "in" ? "on" : ""; $("t-out").className = on === "out" ? "on" : "";
       $("p-in").className = "pane" + (on === "in" ? " on" : ""); $("p-out").className = "pane" + (on === "out" ? " on" : "");
