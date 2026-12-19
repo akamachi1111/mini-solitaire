@@ -1,0 +1,8 @@
+/play https://apps.apple.com/jp/app/id6760923991 301
+/play/* https://apps.apple.com/jp/app/id6760923991 301
+/apps https://kamachi-apps.com/apps 302
+/apps/* https://kamachi-apps.com/apps/:splat 302
+/support https://kamachi-apps.com/support 302
+/support/* https://kamachi-apps.com/support/:splat 302
+/privacy https://kamachi-apps.com/privacy 302
+/privacy/* https://kamachi-apps.com/privacy/:splat 302
