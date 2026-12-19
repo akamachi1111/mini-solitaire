@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>【見本】そらみね足場（架空の会社） | Plusup Works ホームページ制作</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1f3a5f">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <style>
+    :root { --navy:#1f3a5f; --navy-2:#162b47; --orange:#e8742a; --bg:#f5f6f8; --card:#fff; --text:#1d2430; --sub:#5b6575; --line:#e2e6ec; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif; color: var(--text); background: var(--bg); line-height: 1.75; }
+    a { color: inherit; }
+    .notice { background: #fff4c2; color: #5a4600; font-size: 13px; text-align: center; padding: 8px 14px; font-weight: 700; }
+    .notice a { color: #5a4600; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+    header.top { background: var(--navy); color: #fff; }
+    .bar { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+    .name { font-weight: 800; font-size: 18px; letter-spacing: .02em; }
+    .name small { display: block; font-size: 11px; font-weight: 600; opacity: .75; letter-spacing: .08em; }
+    .tel { font-weight: 800; font-size: 14px; text-decoration: none; border: 1.5px solid rgba(255,255,255,.6); border-radius: 999px; padding: 6px 14px; }
+    .hero { position: relative; overflow: hidden; padding: 40px 0 56px; }
+    .hero h1 { font-size: clamp(28px, 6.4vw, 44px); line-height: 1.3; margin: 0 0 14px; }
+    .hero h1 em { font-style: normal; color: var(--orange); }
+    .hero p { margin: 0 0 22px; opacity: .9; max-width: 34em; }
+    .hero svg.bg { position: absolute; right: -60px; bottom: -20px; width: 300px; opacity: .10; }
+    .btns { display: flex; gap: 10px; flex-wrap: wrap; position: relative; }
+    .btn { display: inline-block; text-decoration: none; font-weight: 800; border-radius: 10px; padding: 12px 22px; }
+    .btn.line { background: #06c755; color: #fff; }
+    .btn.call { background: #fff; color: var(--navy); }
+    section { padding: 44px 0 8px; }
+    h2 { font-size: 24px; margin: 0 0 6px; }
+    .k { color: var(--orange); font-weight: 800; font-size: 12px; letter-spacing: .14em; margin: 0; }
+    .lead { color: var(--sub); margin: 0 0 20px; }
+    .grid { display: grid; gap: 14px; grid-template-columns: 1fr; }
+    @media (min-width: 720px) { .grid.c3 { grid-template-columns: repeat(3, 1fr); } .grid.c2 { grid-template-columns: 1fr 1fr; } }
+    .card { background: var(--card); border-radius: 14px; padding: 20px; border: 1px solid var(--line); }
+    .card b { display: block; font-size: 17px; margin-bottom: 4px; color: var(--navy); }
+    .card span { color: var(--sub); font-size: 14.5px; }
+    .work { background: var(--card); border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }
+    .ph { aspect-ratio: 4 / 3; background: #dfe5ee; display: grid; place-items: center; position: relative; }
+    .ph svg { width: 70%; }
+    .ph i { position: absolute; left: 10px; bottom: 8px; font-style: normal; font-size: 11px; color: #56657a; background: rgba(255,255,255,.8); border-radius: 6px; padding: 2px 8px; }
+    .work .t { padding: 14px 16px 16px; }
+    .work .t b { display: block; color: var(--navy); }
+    .work .t span { display: block; color: var(--sub); font-size: 14px; }
+    .work .t span.tag { display: inline-block; }
+    .tag { display: inline-block; font-size: 12px; font-weight: 700; color: var(--navy); background: #e9eef5; border-radius: 6px; padding: 1px 8px; margin: 0 4px 6px 0; }
+    table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }
+    th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); font-size: 15px; vertical-align: top; }
+    th { width: 34%; color: var(--navy); background: #f0f3f7; font-weight: 700; }
+    tr:last-child th, tr:last-child td { border-bottom: 0; }
+    .contact { background: var(--navy); color: #fff; border-radius: 18px; padding: 28px 24px; margin: 44px 0 0; text-align: center; }
+    .contact h2 { color: #fff; }
+    .contact p { opacity: .9; }
+    .contact .btns { justify-content: center; }
+    footer { text-align: center; color: var(--sub); font-size: 12.5px; padding: 30px 20px 40px; }
+    footer a { color: var(--sub); }
+  </style>
+</head>
+<body>
+<div class="notice">これは架空の会社のホームページの見本です。会社名・電話番号・事例はすべて架空です。<a href="/web/#price">ホームページ制作の料金・ご相談に戻る</a></div>
+
+<header class="top">
+  <div class="wrap">
+    <div class="bar">
+      <div class="name">そらみね足場<small>SORAMINE ASHIBA（架空）</small></div>
+      <a class="tel" href="#contact">お問い合わせ</a>
+    </div>
+    <div class="hero">
+      <svg class="bg" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="#fff" stroke-width="6"><path d="M30 190V20M90 190V20M150 190V20M30 50h120M30 100h120M30 150h120M30 50l60 50M90 100l60 50"/></svg>
+      <h1>住宅の足場なら、<br><em>安全・きれい・早く</em>。</h1>
+      <p>〇〇市を中心に、戸建て住宅の外壁塗装・屋根工事・リフォームの足場を組み立てています。一人親方の小さな会社だからこそ、段取りから片付けまで責任を持って行います。</p>
+      <div class="btns">
+        <a class="btn line" href="#contact">LINEで相談する</a>
+        <a class="btn call" href="#contact">電話する</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <p class="k">SERVICE</p>
+    <h2>できる工事</h2>
+    <p class="lead">工務店さん・塗装店さんからのご依頼が中心です。個人のお客様もご相談ください。</p>
+    <div class="grid c3">
+      <div class="card"><b>くさび式足場</b><span>戸建て住宅の外壁塗装・屋根工事の足場。狭い敷地でも、隣家との間を見ながら組みます。</span></div>
+      <div class="card"><b>養生シート・メッシュシート</b><span>塗料の飛び散りや、ほこりを防ぐシート張り。近所への配慮も含めて行います。</span></div>
+      <div class="card"><b>屋根足場・はしご</b><span>勾配のある屋根の作業足場、昇り降りの設備を設けます。</span></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="k">WORKS</p>
+    <h2>施工事例</h2>
+    <p class="lead">見本のため、写真の代わりにイラストを入れています。実際のホームページでは、お客様の現場の写真を載せます。</p>
+    <div class="grid c3">
+      <div class="work">
+        <div class="ph"><svg viewBox="0 0 120 90" fill="none" stroke="#1f3a5f" stroke-width="3"><path d="M20 85V35l40-25 40 25v50z" fill="#fff"/><path d="M12 85V20M108 85V20M12 40h96M12 62h96"/></svg><i>写真が入ります</i></div>
+        <div class="t"><span class="tag">外壁塗装</span><span class="tag">2階建て</span><b>〇〇市　戸建て住宅</b><span>工期2日。前の道が細いため、資材を手で運んで組み立てました。</span></div>
+      </div>
+      <div class="work">
+        <div class="ph"><svg viewBox="0 0 120 90" fill="none" stroke="#1f3a5f" stroke-width="3"><path d="M15 85V40h90v45z" fill="#fff"/><path d="M15 40l45-28 45 28"/><path d="M8 85V25M112 85V25M8 50h104M8 70h104"/></svg><i>写真が入ります</i></div>
+        <div class="t"><span class="tag">屋根工事</span><span class="tag">屋根足場</span><b>〇〇町　戸建て住宅</b><span>工期1日。屋根の葺き替えに合わせて、屋根の上にも足場を設けました。</span></div>
+      </div>
+      <div class="work">
+        <div class="ph"><svg viewBox="0 0 120 90" fill="none" stroke="#1f3a5f" stroke-width="3"><path d="M18 85V30h84v55z" fill="#fff"/><path d="M10 85V18M110 85V18M10 38h100M10 58h100" /><path d="M10 18h100v67H10z" stroke-dasharray="4 4"/></svg><i>写真が入ります</i></div>
+        <div class="t"><span class="tag">リフォーム</span><span class="tag">メッシュシート</span><b>〇〇区　アパート</b><span>工期3日。住んでいる方の出入りに配慮して、通路を確保しました。</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="k">COMPANY</p>
+    <h2>会社の情報</h2>
+    <table>
+      <tr><th>会社名</th><td>そらみね足場（架空）</td></tr>
+      <tr><th>代表</th><td>〇〇 〇〇</td></tr>
+      <tr><th>所在地</th><td>〇〇県〇〇市（くわしい住所はお問い合わせのときにお伝えします）</td></tr>
+      <tr><th>対応地域</th><td>〇〇市・〇〇市・〇〇町とその周辺</td></tr>
+      <tr><th>資格</th><td>足場の組立て等作業主任者、玉掛け、フルハーネス型墜落制止用器具の特別教育</td></tr>
+      <tr><th>保険</th><td>労災保険（一人親方の特別加入）、請負業者賠償責任保険</td></tr>
+      <tr><th>建設業許可</th><td>（お持ちの場合は、許可番号・許可の種類を載せます）</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <p class="k">MESSAGE</p>
+    <h2>代表のあいさつ</h2>
+    <div class="card"><span>足場は、職人さんが安心して仕事をするための土台です。足場の出来ひとつで、塗装や屋根の仕上がりも、工期も変わります。私たちは、組み立ての前に必ず現場を下見し、隣の家との距離、車の出入り、電線の位置まで確かめてから段取りを組みます。終わったあとは、資材の置き場まできれいに片付けてお返しします。「次もそらみねに頼もう」と言っていただけることが、何よりの励みです。<br>（見本のため、架空の文章です）</span></div>
+  </section>
+
+  <section id="contact">
+    <div class="contact">
+      <h2>お問い合わせ</h2>
+      <p>足場のご依頼・お見積りは、LINEかお電話でどうぞ。<br>現場の住所と工事の内容をお知らせください。<br><small>（見本のため、下のボタンを押すとホームページ制作のページに戻ります）</small></p>
+      <div class="btns">
+        <a class="btn line" href="/web/">LINEで相談する（見本）</a>
+        <a class="btn call" href="/web/">電話 000-0000-0000（見本）</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  &copy; そらみね足場（架空の会社の見本）<br>
+  この見本は <a href="/web/">Plusup Works のホームページ制作</a> で作りました。
+</footer>
+</body>
+</html>
