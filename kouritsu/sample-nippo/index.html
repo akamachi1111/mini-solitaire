@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>【見本】スマホ日報と現場ごとの利益（架空の会社） | Plusup Works 業務効率化</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1f3a5f">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <style>
+    :root { --navy:#1f3a5f; --navy-2:#162b47; --orange:#e8742a; --bg:#f5f6f8; --card:#fff; --text:#1d2430; --sub:#5b6575; --line:#e2e6ec; --good:#1f7a4d; --bad:#c0392b; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif; color: var(--text); background: var(--bg); line-height: 1.7; }
+    .notice { background: #fff4c2; color: #5a4600; font-size: 13px; text-align: center; padding: 8px 14px; font-weight: 700; }
+    .notice a { color: #5a4600; }
+    header.top { background: var(--navy); color: #fff; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+    .bar { padding-top: 14px; padding-bottom: 14px; }
+    .name { font-weight: 800; font-size: 18px; }
+    .name small { display: block; font-size: 11px; font-weight: 600; opacity: .75; letter-spacing: .08em; }
+    .intro { padding: 18px 0 4px; }
+    .intro h1 { font-size: clamp(22px, 5vw, 30px); line-height: 1.35; margin: 0 0 6px; }
+    .intro p { margin: 0; color: var(--sub); font-size: 14.5px; }
+    .tabs { display: flex; gap: 8px; margin: 16px 0 12px; }
+    .tabs button { flex: 1; font: inherit; font-weight: 800; font-size: 15px; border: 1.5px solid var(--navy); background: #fff; color: var(--navy); border-radius: 10px; padding: 10px 8px; cursor: pointer; }
+    .tabs button.on { background: var(--navy); color: #fff; }
+    .panes { display: grid; gap: 18px; grid-template-columns: 1fr; padding-bottom: 40px; }
+    @media (min-width: 900px) { .tabs { display: none; } .panes { grid-template-columns: 360px 1fr; } .pane { display: block !important; } }
+    .pane { display: none; }
+    .pane.on { display: block; }
+    .k { color: var(--orange); font-weight: 800; font-size: 12px; letter-spacing: .14em; margin: 0; }
+    h2 { font-size: 19px; margin: 0 0 10px; }
+    .phone { background: #fff; border: 1px solid var(--line); border-radius: 26px; padding: 18px 16px 20px; box-shadow: 0 6px 24px rgba(20,40,70,.08); }
+    .phone .hd { text-align: center; font-weight: 800; color: var(--navy); margin-bottom: 10px; }
+    label { display: block; font-size: 13px; font-weight: 700; color: var(--sub); margin: 10px 0 4px; }
+    input, select, textarea { width: 100%; font: inherit; font-size: 16px; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 10px; background: #fafbfc; color: var(--text); }
+    textarea { min-height: 60px; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .send { margin-top: 16px; width: 100%; font: inherit; font-weight: 800; font-size: 16px; background: var(--orange); color: #fff; border: 0; border-radius: 12px; padding: 13px; cursor: pointer; }
+    .msg { min-height: 1.6em; margin: 8px 0 0; font-size: 13.5px; font-weight: 700; color: var(--good); text-align: center; }
+    .msg.err { color: var(--bad); }
+    .card { background: var(--card); border-radius: 14px; padding: 16px; border: 1px solid var(--line); margin-bottom: 14px; overflow-x: auto; }
+    .sum { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+    .sum div { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+    .sum small { display: block; color: var(--sub); font-size: 12px; font-weight: 700; }
+    .sum b { font-size: clamp(16px, 3.6vw, 22px); }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; white-space: nowrap; }
+    th, td { padding: 8px 8px; border-bottom: 1px solid var(--line); text-align: right; }
+    th:first-child, td:first-child { text-align: left; }
+    thead th { color: var(--sub); font-size: 12px; font-weight: 700; }
+    tfoot td { font-weight: 800; }
+    .neg { color: var(--bad); font-weight: 800; }
+    .pos { color: var(--good); font-weight: 800; }
+    .bars { display: grid; gap: 10px; }
+    .bars .l { display: flex; justify-content: space-between; font-size: 13.5px; font-weight: 700; }
+    .track { position: relative; height: 14px; background: #eef1f5; border-radius: 7px; overflow: hidden; }
+    .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 7px; background: var(--good); }
+    .fill.neg { background: var(--bad); }
+    .warn { background: #fff4f2; border: 1px solid #f3c7bf; color: #8a2a1c; border-radius: 12px; padding: 10px 14px; font-size: 14px; margin-bottom: 14px; }
+    .warn:empty { display: none; }
+    .tools { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+    .tools small { color: var(--sub); }
+    .reset { font: inherit; font-size: 13px; font-weight: 700; background: #fff; border: 1.5px solid var(--line); border-radius: 999px; padding: 6px 14px; cursor: pointer; color: var(--sub); }
+    .del { font: inherit; font-size: 12px; background: none; border: 0; color: var(--sub); text-decoration: underline; cursor: pointer; padding: 0; }
+    footer { background: var(--navy-2); color: #fff; padding: 24px 0; font-size: 14px; }
+    footer a { color: #fff; font-weight: 800; }
+  </style>
+</head>
+<body>
+  <div class="notice">これは<wbr>業務効率化の<wbr>見本です。<wbr>会社・現場・人・<wbr>金額は<wbr>すべて<wbr>架空です。<wbr>入力した<wbr>内容は<wbr>この<wbr>端末の<wbr>ブラウザの<wbr>中だけに<wbr>残り、<wbr>外には<wbr>送られません。　<a href="/kouritsu/">業務効率化の<wbr>ページに<wbr>戻る</a></div>
+  <header class="top"><div class="wrap bar"><div class="name">そらみね足場<small>見本・<wbr>架<wbr>空の<wbr>会社</small></div></div></header>
+
+  <main class="wrap">
+    <div class="intro">
+      <h1>現場から<wbr>スマホで<wbr>日報。<br>事務所では、<span style="display:inline-block">現場ごとの<wbr>利益まで</span><span style="display:inline-block">自動で。</span></h1>
+      <p>現場の<wbr>スマホで<wbr>日報を<wbr>送ると、<wbr>事務所の<wbr>集計が<wbr>すぐに<wbr>変わります。<wbr>試しに<wbr>入力してみてください。</p>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button id="t-in" class="on" type="button">現場の<wbr>スマホ</button>
+      <button id="t-out" type="button">事務所の<wbr>集計</button>
+    </div>
+
+    <div class="panes">
+      <section class="pane on" id="p-in" aria-label="現場のスマホ">
+        <p class="k">FIELD</p>
+        <h2>現場の<wbr>スマホ<wbr>（職人さんが<wbr>入力）</h2>
+        <form class="phone" id="f" autocomplete="off">
+          <div class="hd">作業日報</div>
+          <div class="row2">
+            <div><label for="d">日付</label><input type="date" id="d" required></div>
+            <div><label for="w">名前</label><select id="w" required></select></div>
+          </div>
+          <label for="s">現場</label><select id="s" required></select>
+          <label for="job">作業</label>
+          <select id="job"><option>組み立て</option><option>解体</option><option>盛り<wbr>替え</option><option>点検・<wbr>手直し</option><option>資材の<wbr>運搬</option></select>
+          <div class="row2">
+            <div><label for="nin">人工</label><select id="nin"><option value="1">1.0</option><option value="0.5">0.5</option><option value="1.5">1.5</option></select></div>
+            <div><label for="mat">材料・経費<wbr>（円）</label><input type="number" id="mat" inputmode="numeric" min="0" step="100" value="0"></div>
+          </div>
+          <label for="memo">メモ</label><textarea id="memo" placeholder="例：明日は2段目から。資材が少し足りない"></textarea>
+          <button class="send" type="submit">日報を<wbr>送る</button>
+          <p class="msg" id="msg" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="pane" id="p-out" aria-label="事務所の集計">
+        <p class="k">OFFICE</p>
+        <h2>事務所の<wbr>集計<wbr>（自動で<wbr>更新）</h2>
+        <div class="warn" id="warn"></div>
+        <div class="sum">
+          <div><small>受注金額の<wbr>合計</small><b id="sv">-</b></div>
+          <div><small>原価の<wbr>合計</small><b id="sc">-</b></div>
+          <div><small>粗利<wbr>（率）</small><b id="sp">-</b></div>
+        </div>
+        <div class="card">
+          <table>
+            <thead><tr><th>現場</th><th>受注金額</th><th>人工</th><th>人件費</th><th>材料・経費</th><th>外注・リース</th><th>粗利</th><th>粗利率</th></tr></thead>
+            <tbody id="tb"></tbody>
+          </table>
+        </div>
+        <div class="card">
+          <p class="k">GRAPH</p>
+          <h2>現場ごとの<wbr>粗利率</h2>
+          <div class="bars" id="bars"></div>
+        </div>
+        <div class="card">
+          <p class="k">WORKERS</p>
+          <h2>作業員ごとの<wbr>人工<wbr>（今月）</h2>
+          <table><thead><tr><th>名前</th><th>人工</th><th>入った<wbr>現場</th></tr></thead><tbody id="tw"></tbody></table>
+        </div>
+        <div class="card">
+          <div class="tools"><h2 style="margin:0">最近の<wbr>日報</h2><button class="reset" id="reset" type="button">最初の<wbr>状態に<wbr>戻す</button></div>
+          <table><thead><tr><th>日付</th><th>名前</th><th>現場</th><th>作業</th><th>人工</th><th>材料・経費</th><th></th></tr></thead><tbody id="tl"></tbody></table>
+          <small style="color:var(--sub)">人件費は、<wbr>見本の<wbr>ため1人工25,000円で<wbr>計算しています。<wbr>「外注・リース」は、<wbr>見積りの<wbr>時点で<wbr>決まっている<wbr>外注費と<wbr>資材の<wbr>リース代です。<wbr>単価や<wbr>計算の<wbr>仕方は、<wbr>会社ごとに<wbr>決めて<wbr>いただけます。</small>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer><div class="wrap">こんな<wbr>仕組みを、<wbr>今の<wbr>やり方に<wbr>合わせてお作りします。<br><a href="/kouritsu/#price">業務効率化の<wbr>料金・<wbr>ご相談は<wbr>こちら</a></div></footer>
+
+  <script>
+  (function () {
+    var RATE = 25000, KEY = "pw-sample-nippo-v1";
+    var SITES = [
+      { id: "A", name: "A現場（東町の戸建て）", amount: 800000, sub: 380000 },
+      { id: "B", name: "B現場（南台のアパート）", amount: 600000, sub: 330000 },
+      { id: "C", name: "C現場（北浜の倉庫）", amount: 400000, sub: 150000 }
+    ];
+    var WORKERS = ["山田（見本）", "佐藤（見本）", "鈴木（見本）", "高橋（見本）"];
+    function seed() {
+      var r = [], base = new Date(); base.setDate(1);
+      function d(n) { var x = new Date(base); x.setDate(n); return x.toISOString().slice(0, 10); }
+      var plan = [
+        [2,0,"A","組み立て",1,18000],[2,1,"A","組み立て",1,0],[3,0,"A","組み立て",1,6000],[3,1,"A","組み立て",1,0],
+        [4,2,"B","組み立て",1,22000],[4,3,"B","組み立て",1,0],[5,2,"B","組み立て",1,0],[5,3,"B","組み立て",1,4000],
+        [6,0,"C","組み立て",1,30000],[6,1,"C","組み立て",1,0],[6,2,"C","組み立て",1,0],[7,0,"C","盛り替え",1,12000],
+        [7,1,"C","盛り替え",1,0],[8,3,"C","点検・手直し",0.5,0],[9,0,"A","解体",1,0],[9,1,"A","解体",1,0],
+        [10,2,"B","盛り替え",1,8000],[10,3,"B","盛り替え",1,0],[11,0,"C","解体",1,15000],[11,1,"C","解体",1,0],[11,2,"C","解体",1,0]
+      ];
+      plan.forEach(function (p, i) { r.push({ id: "s" + i, d: d(p[0]), w: WORKERS[p[1]], s: p[2], job: p[3], nin: p[4], mat: p[5], memo: "" }); });
+      return r;
+    }
+    function load() { try { var v = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(v)) return v; } catch (e) {} return seed(); }
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(rows)); } catch (e) {} }
+    var rows = load();
+    function yen(n) { return (n < 0 ? "−" : "") + Math.abs(Math.round(n)).toLocaleString("ja-JP") + "円"; }
+    function pct(n) { return (n < 0 ? "−" : "") + Math.abs(n).toFixed(1) + "％"; }
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+    var $ = function (id) { return document.getElementById(id); };
+
+    SITES.forEach(function (s) { $("s").insertAdjacentHTML("beforeend", '<option value="' + s.id + '">' + esc(s.name) + "</option>"); });
+    WORKERS.forEach(function (w) { $("w").insertAdjacentHTML("beforeend", "<option>" + esc(w) + "</option>"); });
+    $("d").value = new Date().toISOString().slice(0, 10);
+
+    function render() {
+      var tv = 0, tc = 0, tb = "", bars = "", warn = [];
+      SITES.forEach(function (s) {
+        var my = rows.filter(function (r) { return r.s === s.id; });
+        var nin = my.reduce(function (a, r) { return a + Number(r.nin); }, 0);
+        var mat = my.reduce(function (a, r) { return a + Number(r.mat); }, 0);
+        var labor = nin * RATE, cost = labor + mat + s.sub, prof = s.amount - cost, rate = prof / s.amount * 100;
+        tv += s.amount; tc += cost;
+        tb += "<tr><td>" + esc(s.name) + "</td><td>" + yen(s.amount) + "</td><td>" + nin.toFixed(1) + "</td><td>" + yen(labor) + "</td><td>" + yen(mat) + "</td><td>" + yen(s.sub) + '</td><td class="' + (prof < 0 ? "neg" : "pos") + '">' + yen(prof) + '</td><td class="' + (prof < 0 ? "neg" : "") + '">' + pct(rate) + "</td></tr>";
+        var w = Math.min(Math.abs(rate), 50) / 50 * 100;
+        bars += '<div><div class="l"><span>' + esc(s.name) + '</span><span class="' + (prof < 0 ? "neg" : "pos") + '">' + pct(rate) + '</span></div><div class="track"><div class="fill' + (prof < 0 ? " neg" : "") + '" style="width:' + w + '%"></div></div></div>';
+        if (prof < 0) warn.push(s.name + "が赤字です（" + yen(prof) + "）");
+        else if (rate < 15) warn.push(s.name + "の粗利率が15％を下回っています（" + pct(rate) + "）");
+      });
+      $("tb").innerHTML = tb; $("bars").innerHTML = bars;
+      $("warn").innerHTML = warn.length ? "確認が必要な現場：<br>" + warn.map(esc).join("<br>") : "";
+      $("sv").textContent = yen(tv); $("sc").textContent = yen(tc);
+      $("sp").textContent = yen(tv - tc) + "（" + pct((tv - tc) / tv * 100) + "）";
+      var tw = "";
+      WORKERS.forEach(function (w) {
+        var my = rows.filter(function (r) { return r.w === w; });
+        var nin = my.reduce(function (a, r) { return a + Number(r.nin); }, 0);
+        var ss = SITES.filter(function (s) { return my.some(function (r) { return r.s === s.id; }); }).map(function (s) { return s.id; }).join("・");
+        tw += "<tr><td>" + esc(w) + "</td><td>" + nin.toFixed(1) + "</td><td>" + (ss || "-") + "</td></tr>";
+      });
+      $("tw").innerHTML = tw;
+      var tl = "";
+      rows.slice().sort(function (a, b) { return a.d < b.d ? 1 : a.d > b.d ? -1 : 0; }).slice(0, 8).forEach(function (r) {
+        tl += "<tr><td>" + esc(r.d.slice(5).replace("-", "/")) + "</td><td>" + esc(r.w) + "</td><td>" + esc(r.s) + "</td><td>" + esc(r.job) + "</td><td>" + Number(r.nin).toFixed(1) + "</td><td>" + yen(r.mat) + '</td><td><button class="del" type="button" data-id="' + esc(r.id) + '">消す</button></td></tr>';
+      });
+      $("tl").innerHTML = tl;
+    }
+
+    $("f").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var mat = Number($("mat").value || 0);
+      if (!$("d").value || mat < 0 || mat > 1000000) { $("msg").className = "msg err"; $("msg").textContent = "日付と金額（0〜1,000,000円）を確かめてください"; return; }
+      rows.push({ id: "u" + Date.now(), d: $("d").value, w: $("w").value, s: $("s").value, job: $("job").value, nin: Number($("nin").value), mat: mat, memo: $("memo").value.slice(0, 200) });
+      save(); render();
+      $("msg").className = "msg"; $("msg").textContent = "送りました。事務所の集計に反映されました";
+      $("mat").value = 0; $("memo").value = "";
+    });
+    $("tl").addEventListener("click", function (e) {
+      var id = e.target.getAttribute && e.target.getAttribute("data-id");
+      if (!id) return;
+      rows = rows.filter(function (r) { return r.id !== id; }); save(); render();
+    });
+    $("reset").addEventListener("click", function () { rows = seed(); try { localStorage.removeItem(KEY); } catch (e) {} render(); });
+    function tab(on) {
+      $("t-in").className = on === "in" ? "on" : ""; $("t-out").className = on === "out" ? "on" : "";
+      $("p-in").className = "pane" + (on === "in" ? " on" : ""); $("p-out").className = "pane" + (on === "out" ? " on" : "");
+    }
+    $("t-in").addEventListener("click", function () { tab("in"); });
+    $("t-out").addEventListener("click", function () { tab("out"); });
+    render();
+  })();
+  </script>
+</body>
+</html>
