@@ -24,9 +24,9 @@
     .tabs { display: flex; gap: 8px; margin: 16px 0 12px; }
     .tabs button { flex: 1; font: inherit; font-weight: 800; font-size: 15px; border: 1.5px solid var(--navy); background: #fff; color: var(--navy); border-radius: 10px; padding: 10px 8px; cursor: pointer; }
     .tabs button.on { background: var(--navy); color: #fff; }
-    .panes { display: grid; gap: 18px; grid-template-columns: 1fr; padding-bottom: 40px; }
-    @media (min-width: 900px) { .tabs { display: none; } .panes { grid-template-columns: 360px 1fr; } .pane { display: block !important; } }
-    .pane { display: none; }
+    .panes { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); padding-bottom: 40px; }
+    @media (min-width: 900px) { .tabs { display: none; } .panes { grid-template-columns: 360px minmax(0, 1fr); } .pane { display: block !important; } }
+    .pane { display: none; min-width: 0; }
     .pane.on { display: block; }
     .k { color: var(--orange); font-weight: 800; font-size: 12px; letter-spacing: .14em; margin: 0; }
     h2 { font-size: 19px; margin: 0 0 10px; }
@@ -44,6 +44,7 @@
     .sum div { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
     .sum small { display: block; color: var(--sub); font-size: 12px; font-weight: 700; }
     .sum b { font-size: clamp(16px, 3.6vw, 22px); }
+    @media (max-width: 520px) { .sum { grid-template-columns: 1fr; gap: 8px; } .sum div { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; } .sum small { display: inline; } .sum b { font-size: 18px; white-space: nowrap; } }
     table { width: 100%; border-collapse: collapse; font-size: 14px; white-space: nowrap; }
     th, td { padding: 8px 8px; border-bottom: 1px solid var(--line); text-align: right; }
     th:first-child, td:first-child { text-align: left; }
