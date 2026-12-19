@@ -61,7 +61,7 @@
     .tools { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
     .tools small { color: var(--sub); }
     .reset { font: inherit; font-size: 13px; font-weight: 700; background: #fff; border: 1.5px solid var(--line); border-radius: 999px; padding: 6px 14px; cursor: pointer; color: var(--sub); }
-    .list { max-height: 440px; overflow-y: auto; }
+    @media (min-width: 900px) { .list { max-height: 440px; overflow-y: auto; } }
     tr.memo td { white-space: normal; color: var(--sub); font-size: 13px; padding-top: 0; }
     .del { font: inherit; font-size: 12px; background: none; border: 0; color: var(--sub); text-decoration: underline; cursor: pointer; padding: 0; }
     .note { font-size: 13px; color: var(--sub); margin: 0 0 12px; }
